@@ -1,0 +1,9 @@
+Created using the built-in image_gen tool.
+
+Use case: ads-marketing
+Asset type: landscape thumbnail for Simon Garcia Salmeron's personal engineering portfolio website, to upload in LinkedIn Featured.
+Primary request: Create a polished, restrained editorial portfolio cover in a wide 1.91:1 landscape composition, approximately 1600x840. It should feel like a thoughtful mechanical engineering student's personal brand.
+Scene/backdrop: bright white with a very faint pale blue technical grid, generous negative space, crisp cobalt blue #4a76ee accents and near-black #1a1c20 typography matching the actual site.
+Composition: The left roughly 60 percent is a superbly typeset hierarchy. Small blue uppercase eyebrow 'ENGINEERING PORTFOLIO'. Very large bold geometric sans-serif name in two lines: 'Simon Garcia' then 'Salmeron'. Below this a short thin cobalt rule and the clearly readable URL 'simongarcia.engineer'. Keep all text in a central safe area with at least 9 percent padding from every image edge. Right portion has a refined sculptural engineering illustration: a brushed silver precision direct-ink-writing nozzle above a clean cobalt blue serpentine printed toolpath on a pale blue substrate, with restrained thin technical construction lines. This is an artistic representation of his engineering research, not a measured chart or screenshot. Integrated into composition, no box around illustration. Dimensional elegant material detail, no busy machinery. A subtle soft shadow anchors it.
+Text verbatim only: 'ENGINEERING PORTFOLIO', 'Simon Garcia', 'Salmeron', 'simongarcia.engineer'.
+Constraints: Large readable text at thumbnail scale; professional, calm, contemporary; beautiful typography; clean design with few elements; entire canvas filled with composition, no outer mockup frame. No extra text, no logos, no LinkedIn icon, no portrait, no badges, no invented university credentials, no charts or fake numerical results, no watermark.
