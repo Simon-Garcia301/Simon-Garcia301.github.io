@@ -1,0 +1,36 @@
+---
+layout: wrapper
+---
+{% assign base = '/projects/strain-tester/' %}
+{% assign model = base | append: page.main-image %}
+<main class="strain">
+    <a class="back-link" href="/projects/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All projects</a>
+    {{ content }}
+    <section class="story fixture">
+        <div class="intro">
+            <h2>The grip assembly</h2>
+            <p>Each carrier holds one end of the sensor. The <a href="#ref-1">exploded view</a> shows how the clamp cap and fasteners fit onto the upper carrier.</p>
+        </div>
+        <div class="viewer assembly">
+            <div class="stage">
+                <img src="{{ model }}" alt="{{ page.main-image-alt }}" loading="lazy">
+                <div class="callouts">
+                    <span>Top carrier</span>
+                    <span>Clamp cap</span>
+                    <span>Bottom carrier</span>
+                </div>
+                <button class="expand" aria-label="Enlarge assembly view"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+            </div>
+            <div class="views" role="group" aria-label="Assembly view">
+                <a href="{{ model }}" aria-current="true" data-alt="{{ page.main-image-alt }}">Assembled</a>
+                <a href="{{ base }}figures_3d/F01_assembled_fixture_rear.png" data-alt="Rear of the assembled fixture">Rear</a>
+                <a id="ref-1" href="{{ base }}figures_3d/F02_top_grip_exploded.png" data-alt="Exploded upper grip with the clamp cap and fasteners separated from the carrier">Exploded</a>
+            </div>
+        </div>
+    </section>
+    <dialog aria-label="Enlarged view">
+        <button aria-label="Close enlarged view"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <img src="{{ model }}" alt="{{ page.main-image-alt }}" loading="lazy">
+        <a href="{{ model }}" target="_blank" rel="noopener">Open original <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+    </dialog>
+</main>
