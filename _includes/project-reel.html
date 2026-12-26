@@ -2,7 +2,7 @@
 {% assign last = grid.count | minus: 1 %}
 {% assign max_x = grid.columns | minus: 1 | at_least: 1 %}
 {% assign max_y = grid.rows | minus: 1 | at_least: 1 %}
-{% assign sheet = '/assets/images/project-reel.webp' | relative_url %}
+{% assign sheet = '/assets/images/project-reel.webp' | relative_url | append: '?v=' | append: grid.count %}
 {% capture strip %}
     <div class="reel-strip">
         {% for index in (0..last) %}
