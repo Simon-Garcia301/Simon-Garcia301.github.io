@@ -10,7 +10,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 REPO = Path(__file__).resolve().parents[1]
-PUBLIC_FILES = {"index.html", "404.html", "CNAME", "feed.xml"}
+PUBLIC_FILES = {"index.html", "404.html", "CNAME", "feed.xml", "contact/index.html"}
 PUBLIC_DIRS = {"assets", "css", "projects", "src", "scripts"}
 
 
@@ -87,6 +87,15 @@ def check(root):
             if "{%" in html or "{{" in html:
                 failures.append(f"{name}: unprocessed Liquid")
 
+    homepage = pages.get("index.html")
+    if homepage:
+        if "projects" in homepage.ids:
+            failures.append("index.html: project grid belongs on /projects/")
+        for route in ("/projects/", "/contact/"):
+            if route not in homepage.links:
+                failures.append(f"index.html: missing link to {route}")
+
+    listing = pages.get("projects/index.html")
     for name in projects:
         if name not in pages:
             failures.append(f"Missing project page: {name}")
@@ -101,9 +110,8 @@ def check(root):
             if f"#{ref}" not in page.links:
                 failures.append(f"{name}: uncited reference {ref}")
         project_url = "/" + name.removesuffix("index.html")
-        for listing in ("index.html", "projects/index.html"):
-            if listing in pages and project_url not in pages[listing].links:
-                failures.append(f"{listing}: missing project link to {name}")
+        if listing and project_url not in listing.links:
+            failures.append(f"projects/index.html: missing project link to {name}")
 
     checked = 0
     for name, page in pages.items():
@@ -112,7 +120,8 @@ def check(root):
         for image in page.images:
             if not image.get("src"):
                 failures.append(f"{name}: missing image source")
-            if not (image.get("alt") or "").strip():
+            decorative = image.get("aria-hidden") == "true" and image.get("alt") == ""
+            if not decorative and not (image.get("alt") or "").strip():
                 failures.append(f"{name}: missing alt text for {image.get('src')}")
         for url in page.links + [image.get("src") for image in page.images]:
             if not url:

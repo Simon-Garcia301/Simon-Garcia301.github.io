@@ -6,4 +6,9 @@ permalink: /projects/
 
 ---
 
-{% include projects.html%}
+<main>
+    {% include projects.html %}
+    {% if site.show_homepage_skills %}
+        {% include skills.html %}
+    {% endif %}
+</main>

@@ -64,6 +64,7 @@ plugins:
 
 # The DIW project cites individual files in src/ and scripts/.
 exclude:
+  - "assets/Images For Website"
   - vendor
   - node_modules
   - .bundle

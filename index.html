@@ -2,15 +2,11 @@
 layout: wrapper
 ---
 
-<div class="home-intro">
+<main class="home-intro">
     {% include hero.html %}
-    <a class="projects-jump" href="#projects">
+    {% include project-reel.html %}
+    <a class="projects-jump" href="{{ '/projects/' | relative_url }}">
         What I’m working on
-        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
     </a>
-</div>
-{% include projects.html %}
-{% if site.show_homepage_skills %}
-{% include skills.html %}
-{% endif %}
-{% include contact.html %}
+</main>

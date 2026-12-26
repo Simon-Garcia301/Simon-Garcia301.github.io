@@ -36,6 +36,8 @@
 
      <div class="page">{{content}}</div>
 
-    {% include footer.html %}
+    {% unless page.url == '/' %}
+        {% include footer.html %}
+    {% endunless %}
 </body>
 </html>
