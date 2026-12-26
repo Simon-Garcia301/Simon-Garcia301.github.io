@@ -27,6 +27,17 @@ Edit the [source files](../README.md#where-to-edit). Keep unpublished material i
 
 For a new project, copy the [template](templates/project.md) to `_projects/<slug>/index.md` and replace the sample content. Use a lowercase, hyphenated slug and a unique numeric order. Store figures beside the Markdown file. The listing and gallery resolve filenames to `/projects/<slug>/`, and the page lives at `/projects/<slug>/index/`. Match filename case. Each numbered reference needs a matching citation. For math-heavy pages, set `math: true` in the front matter to load MathJax.
 
+## Refresh the homepage carousel
+
+When project images or the WebP thumbnails in `assets/carousel/square` and `assets/carousel/wide` change, rebuild the shared image sheet with Node.js 22 or newer. The browser downloads this sheet once and shuffles the tiles on each visit.
+
+```sh
+npm install --no-save --package-lock=false sharp
+node scripts/build_project_reel.cjs
+```
+
+Commit the updated source images, `assets/images/project-reel.webp` and `_data/project_reel.json` together. The normal Jekyll build uses these generated files directly.
+
 ## Verify before pushing
 
 ```sh

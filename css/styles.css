@@ -312,41 +312,48 @@ nav .mobile-nav {
     height: min(21dvh, 220px);
     overflow: hidden;
     z-index: -1;
-}
-
-.reel-track {
-    display: flex;
-    gap: 8px;
-    height: 100%;
     opacity: 0.55;
     mask-image: linear-gradient(to bottom, transparent, black 55%, black 85%, transparent);
 }
 
-.reel-track img {
+.reel-track {
+    display: flex;
+    width: max-content;
     height: 100%;
-    object-fit: cover;
+}
+
+.reel-strip {
+    display: flex;
+    gap: 8px;
+    padding-right: 8px;
+    height: 100%;
+}
+
+.reel-strip span {
+    height: 100%;
     flex: none;
     border-radius: var(--media-radius);
+    background-image: var(--sheet);
+    background-size: var(--sheet-size);
+    background-repeat: no-repeat;
 }
 
 .reel-track .square { aspect-ratio: 1; }
 .reel-track .wide { aspect-ratio: 3 / 2; }
 
-.reel-toggle {
-    position: absolute;
-    bottom: 1rem;
-    right: 1rem;
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--border-color);
-    border-radius: 50%;
-    background: var(--surface-color);
-    color: var(--text-color);
-    cursor: pointer;
+@keyframes reel-scroll {
+    to { transform: translate3d(-50%, 0, 0); }
 }
 
-.reel-toggle:hover {
-    border-color: var(--link-color);
+@media (prefers-reduced-motion: no-preference) {
+    .reel-track:has(.reel-strip) {
+        animation: reel-scroll 480s linear infinite;
+    }
+
+    .project-reel:hover .reel-track,
+    .home-intro:focus-within .reel-track {
+        animation-play-state: paused;
+    }
 }
 
 /* Projects shortcut */
@@ -1094,12 +1101,6 @@ footer p {
     footer { margin-inline: -10px; }
     .project-reel {
         height: min(16dvh, 130px);
-    }
-    .reel-toggle {
-        bottom: 0.75rem;
-        right: 0.5rem;
-        width: 36px;
-        height: 36px;
     }
     /*SECTION 1:HERO */
     .hero-section {

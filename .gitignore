@@ -5,6 +5,7 @@ _site/
 .jekyll-metadata
 .bundle/
 vendor/
+node_modules/
 __pycache__/
 *.py[cod]
 .venv/
