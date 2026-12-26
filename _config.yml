@@ -63,6 +63,12 @@ plugins:
 
 # The DIW project cites individual files in src/ and scripts/.
 exclude:
+  - vendor
+  - node_modules
+  - .bundle
+  - .sass-cache
+  - .jekyll-cache
+  - .jekyll-metadata
   - docs
   - README.md
   - LICENSE
