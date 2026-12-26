@@ -5,9 +5,9 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
-import os
+from pathlib import Path
 
-output_dir = r"C:\Users\simon\Documents\simongarcia.engineer\_projects\diw-lab-suite"
+output_dir = Path(__file__).resolve().parents[1] / "_projects" / "diw-lab-suite"
 
 # Create a clean, professional main image showing the three apps
 fig, axes = plt.subplots(1, 3, figsize=(12, 4), facecolor='#1a1c20')
@@ -61,7 +61,7 @@ for i, (ax, color, title, subtitle) in enumerate(zip(axes, colors, titles, subti
 
 plt.suptitle('DIW Lab Suite v4.0', color='white', fontsize=16, fontweight='bold', y=1.02)
 plt.tight_layout(pad=2)
-output_path = os.path.join(output_dir, 'diw-suite-showcase.png')
+output_path = output_dir / 'diw-suite-showcase.png'
 plt.savefig(output_path, dpi=150, bbox_inches='tight', facecolor='#1a1c20')
 plt.close()
 print(f"Generated: {output_path}")
@@ -100,7 +100,7 @@ for x, y, label, color in buttons:
 ax.text(2.5, 0.15, 'Lee Research Group — University of St. Thomas', 
         ha='center', va='center', color='#555555', fontsize=7)
 
-output_path = os.path.join(output_dir, 'launcher-menu.png')
+output_path = output_dir / 'launcher-menu.png'
 plt.savefig(output_path, dpi=150, bbox_inches='tight', facecolor='#1a1c20')
 plt.close()
 print(f"Generated: {output_path}")

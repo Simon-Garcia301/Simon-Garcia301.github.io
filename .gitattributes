@@ -1,2 +1,8 @@
 *.pdf binary
 *.jpg binary
+*.png binary
+*.webp binary
+*.ico binary
+*.yml text eol=lf
+Gemfile.lock text eol=lf
+CNAME text eol=lf

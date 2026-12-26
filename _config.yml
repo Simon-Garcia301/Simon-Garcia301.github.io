@@ -1,69 +1,34 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely edit after that. If you find
-# yourself editing this file very often, consider using Jekyll's data files
-# feature for the data you need to update frequently.
+title: Engineering Portfolio
+url: "https://simongarcia.engineer"
+baseurl: ""
 
-# Main Page Setup
-
-title: Simon's Portfolio # This is what shows up in the tab of the browser
-
-
-
-# Hero Section
 name: Simon Garcia Salmeron
-headline: Mechanical Engineering Student at the University of St. Thomas.
-description: >- # dont remove this line. this will ignore all new lines until the next section
-  Simon is a sophomore at the University of St. Thomas, studying mechanical engineering with a minor 
-  in biomedical engineering. He researches direct ink writing (DIW) of biomedical sensors with the 
-  Lee Research Group. Originally from Nicaragua and a UWC Mahindra College graduate, he brings a 
-  global perspective to his work.
+headline: Mechanical engineering student
+description: >-
+  I study at the University of St. Thomas and minor in biomedical engineering.
+  With the Lee Research Group, I explore how to print biomedical sensors using direct ink writing
+  and build Python tools to analyze microscopy images. I’m from Nicaragua and graduated from UWC Mahindra College.
 
-# Place your profile image in /assets/images/profile-image/folder and edit the file name
 profile_image: /assets/images/profile-image/simon-garcia-salmeron.jpg
-
-
-# Link your resume
-# You can place your resume in assets/resume/{resume.pdf or add external link such as pdf saved in google drive 
 resume-url: /assets/resume/Resume.pdf
-
-
-# Set up external links - this will show up as small icons next to your name.
-
-external-links:    # input only your own url slug. The icons with missing entries will not appear.
-  linkedin: simon-garcia-salmeron-564627310
-  github: Simon-Garcia301
-  stackoverflow:    # https://stackoverflow.com/users/{your url slug}
-  medium:            # https://medium.com/@{your url slug} 
-  x-twitter:   # https://x.com/{your url slug} 
-  threads:            # https://threads.net/@{your url slug} 
-  instragram:       # https://instagram.com/{your url slug} 
-  youtube:           # https://youtube.com/@{your url slug} 
-  discord:            # https://discord.com/users/{your url slug} 
-  bluesky:           # https://bsky.app/profile/{your url slug} 
-  
-
-# Skills Section - Add the list of your Skills by categories/tools. The indentation for each level needs to be precise. 
-skills:
-  - category: 3D Modeling 
-    tools:
-    - SimScale
-    - OpenFOAM
-    - Solidworks
-  - category: Prototyping
-    tools:
-    - PLA / 3D Printing
-    - Arduino / Raspberry Pi
-    - Breadboarding for circuit testing
-
-
-# Contact section
 contact-email: garc5330@stthomas.edu
 
+external-links:
+  linkedin: simon-garcia-salmeron-564627310
+  github: Simon-Garcia301
 
+skills:
+  - category: 3D Modeling
+    tools:
+      - SimScale
+      - OpenFOAM
+      - Solidworks
+  - category: Prototyping
+    tools:
+      - PLA / 3D Printing
+      - Arduino / Raspberry Pi
+      - Breadboarding for circuit testing
 
-# Active theme (update this to switch themes).
 colors: # dark theme
   text: "#e6edf5"
   border: "#35445a"
@@ -74,52 +39,10 @@ colors: # dark theme
   light_background: "#222c3b"
   color_scheme: dark
 
-# A few examples. 
-basic theme:
-  text: "#1a1c20"
-  border: "#ddd"
-  link: "#4a76ee"
-  highlight: "#0c0cf2"
-  background: "#ffffff"
-  light_background: "#f3f5fb"
-  
-  mint theme:
-  text: "#2c3333"
-  border: "#e0f2ef"
-  link: "#40b3a2"
-  highlight: "#2a9d8f"
-  background: "#f7fbfa"
-  light_background: "#f0f9f7"
-  
-lemon theme:
-  text: "#2d2926"
-  border: "#f7f3e3"
-  link: "#ffc94d"
-  highlight: "#ffb800"
-  background: "#fffdf5"
-  light_background: "#fff9e6"
-  
-  pink theme:
-  text: "#2d2d2d"
-  border: "#f8e2e2"
-  link: "#ff8fa3"
-  highlight: "#ff4d6d"
-  background: "#fff8f8"
-  light_background: "#fff5f6"
-
-
-
-
-
-
-#########################################################################################################
-# Build settings for the site. Editing the below may cause the site to malfunction.
-
 collections:
   projects:
     output: true
     permalink: /projects/:path/
-
 
 markdown: kramdown
 highlighter: rouge
@@ -138,33 +61,30 @@ kramdown:
 plugins:
   - jekyll-feed
 
-include:
-  - _projects
-
-# Review documentation is tracked for maintainers, not published as site content.
+# The DIW project cites individual files in src/ and scripts/.
 exclude:
+  - vendor
+  - node_modules
+  - .bundle
+  - .sass-cache
+  - .jekyll-cache
+  - .jekyll-metadata
   - docs
-  - scripts/check_project_site.py
   - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - scripts/check_project_site.py
+  - scripts/__pycache__
+  - src/**/__pycache__
+  - "**/*.pyc"
+  - "**/*.log"
+  - "**/*.tmp"
+  - "**/Thumbs.db"
+  - src/diw-lab-suite/README.md
+  - src/diw-lab-suite/PRODUCT_SHOWCASE.md
+  - src/diw-lab-suite/docs
+  - output
   - Reference
-
-
-# Exclude from processing.
-# The following items will not be processed, by default.
-# Any item listed under the `exclude:` key here will be automatically added to
-# the internal "default list".
-#
-# Excluded items can be processed by explicitly listing the directories or
-# their entries' file path in the `include:` list.
-#
-# exclude:
-#   - .sass-cache/
-#   - .jekyll-cache/
-#   - gemfiles/
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules/
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+  - private-drafts
+  - portfolio-review

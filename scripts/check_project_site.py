@@ -1,68 +1,179 @@
-"""Check a generated Jekyll site for local links, media, and project references."""
-from pathlib import Path
-from html.parser import HTMLParser
-from urllib.parse import urlsplit, unquote
+"""Build and validate the portfolio with the same checks used by GitHub Actions."""
+
+import argparse
 import json
+import os
+from html.parser import HTMLParser
+from pathlib import Path
+import subprocess
 import sys
+from urllib.parse import unquote, urlsplit
+
+REPO = Path(__file__).resolve().parents[1]
+PUBLIC_FILES = {"index.html", "404.html", "CNAME", "feed.xml"}
+PUBLIC_DIRS = {"assets", "css", "projects", "src", "scripts"}
+
 
 class Page(HTMLParser):
-    def __init__(self):
+    def __init__(self, html):
         super().__init__()
-        self.ids=set(); self.links=[]; self.images=[]; self.refs=[]
-        self.h1=0; self.stack=[]; self.nested_controls=[]
-    def handle_starttag(self,tag,attrs):
-        a=dict(attrs)
-        if 'id' in a: self.ids.add(a['id'])
-        if tag=='a' and 'href' in a: self.links.append(a['href'])
-        if tag in ('link','script'):
-            url=a.get('href') or a.get('src')
-            if url: self.links.append(url)
-        if tag=='img': self.images.append(a)
-        if tag=='h1': self.h1+=1
-        if tag in ('button','input','select','textarea') and 'a' in self.stack: self.nested_controls.append(tag)
-        if tag not in ('img','meta','link','br','hr','input','source'): self.stack.append(tag)
-    def handle_endtag(self,tag):
-        if tag in self.stack:
-            self.stack=self.stack[:len(self.stack)-1-self.stack[::-1].index(tag)]
+        self.ids = set()
+        self.links = []
+        self.images = []
+        self.h1 = 0
+        self.in_link = False
+        self.nested_controls = False
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if attributes.get("id"):
+            self.ids.add(attributes["id"])
+        if tag == "a":
+            self.in_link = True
+        if tag in ("a", "link", "script", "iframe"):
+            url = attributes.get("href") or attributes.get("src")
+            if url:
+                self.links.append(url)
+        if tag == "img":
+            self.images.append(attributes)
+        if tag == "h1":
+            self.h1 += 1
+        if self.in_link and tag in ("button", "input", "select", "textarea"):
+            self.nested_controls = True
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.in_link = False
+
 
 def check(root):
-    pages={p:Page() for p in root.rglob('*.html')}
-    failures=[]; checked=0; images=0; projects=[]
-    for path,page in pages.items(): page.feed(path.read_text(encoding='utf-8'))
-    for path,page in pages.items():
-        for url in page.links+[im.get('src','') for im in page.images]:
-            parts=urlsplit(url)
-            if parts.scheme or parts.netloc: continue
-            checked+=1
-            target=root/unquote(parts.path).lstrip('/') if parts.path.startswith('/') else path.parent/unquote(parts.path)
-            if not parts.path: target=path
-            if target.is_dir(): target=target/'index.html'
-            if not target.exists(): failures.append(f'{path.relative_to(root)}: missing target {url}'); continue
-            if parts.fragment and target.suffix=='.html':
-                target_page=pages.get(target)
-                if target_page is None:
-                    target_page=Page();target_page.feed(target.read_text(encoding='utf-8'))
-                if unquote(parts.fragment) not in target_page.ids: failures.append(f'{path.relative_to(root)}: missing fragment {url}')
-        images+=len(page.images)
-        for im in page.images:
-            if 'alt' not in im or not im['alt'].strip(): failures.append(f'{path.relative_to(root)}: missing image alt text: {im.get("src")}')
-        if page.nested_controls: failures.append(f'{path.relative_to(root)}: interactive elements nested inside links')
-        if path.parent.parent.parent.name=='projects' and path.parent.name=='index':
-            # Current collection permalinks are /projects/<project>/index/.
-            projects.append(str(path.relative_to(root)))
-            if page.h1!=1: failures.append(f'{path.relative_to(root)}: expected one h1')
-            refs={id for id in page.ids if id.startswith('ref-')}
-            if not refs: failures.append(f'{path.relative_to(root)}: no numbered references')
-            for ref in refs:
-                if '#'+ref not in page.links: failures.append(f'{path.relative_to(root)}: uncited reference {ref}')
-        text=path.read_text(encoding='utf-8')
-        if '{%' in text or '{{' in text: failures.append(f'{path.relative_to(root)}: unprocessed Liquid')
-    for forbidden in ('docs','private-drafts','portfolio-review','Reference'):
-        if (root/forbidden).exists(): failures.append(f'Review-only directory in public output: {forbidden}')
-    if (root/'README.md').exists(): failures.append('Template README in public output')
-    return {'status':'PASS' if not failures else 'FAIL','html_pages':len(pages),'project_pages':projects,'local_targets_checked':checked,'images_checked':images,'failures':failures}
+    root = root.resolve()
+    failures = []
+    files = {
+        path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()
+    }
+    required = PUBLIC_FILES | {"projects/index.html", "assets/resume/Resume.pdf"}
+    for name in sorted(required - files):
+        failures.append(f"Missing required file: {name}")
+    for name in sorted(files):
+        directory = name.split("/")[0]
+        if name not in PUBLIC_FILES and directory not in PUBLIC_DIRS:
+            failures.append(f"Unexpected public file: {name}")
+        if directory == "scripts" and name != "scripts/generate_diw_images.py":
+            failures.append(f"Unexpected public script: {name}")
+        if directory == "src" and not name.startswith("src/diw-lab-suite/gcode-converter/"):
+            failures.append(f"Unexpected public source: {name}")
+        if name.endswith((".md", ".pyc", ".log", ".tmp")) or "assets/readme/" in name:
+            failures.append(f"Non-site material in public output: {name}")
 
-if __name__=='__main__':
-    result=check(Path(sys.argv[1] if len(sys.argv)>1 else '_site').resolve())
-    print(json.dumps(result,indent=2))
-    sys.exit(0 if result['status']=='PASS' else 1)
+    if "CNAME" in files:
+        domain = (root / "CNAME").read_text(encoding="utf-8").strip()
+        if domain != (REPO / "CNAME").read_text(encoding="utf-8").strip():
+            failures.append("CNAME differs from the repository domain")
+
+    projects = sorted(
+        f"projects/{source.parent.name}/index/index.html"
+        for source in (REPO / "_projects").glob("*/index.md")
+    )
+    if not projects:
+        failures.append("No project sources found")
+    pages = {}
+    for name in sorted(files):
+        if name.endswith(".html"):
+            html = (root / name).read_text(encoding="utf-8")
+            pages[name] = Page(html)
+            if "{%" in html or "{{" in html:
+                failures.append(f"{name}: unprocessed Liquid")
+
+    for name in projects:
+        if name not in pages:
+            failures.append(f"Missing project page: {name}")
+            continue
+        page = pages[name]
+        if page.h1 != 1:
+            failures.append(f"{name}: expected one h1")
+        refs = {value for value in page.ids if value.startswith("ref-")}
+        if not refs:
+            failures.append(f"{name}: no numbered references")
+        for ref in sorted(refs):
+            if f"#{ref}" not in page.links:
+                failures.append(f"{name}: uncited reference {ref}")
+        project_url = "/" + name.removesuffix("index.html")
+        for listing in ("index.html", "projects/index.html"):
+            if listing in pages and project_url not in pages[listing].links:
+                failures.append(f"{listing}: missing project link to {name}")
+
+    checked = 0
+    for name, page in pages.items():
+        if page.nested_controls:
+            failures.append(f"{name}: interactive element nested inside a link")
+        for image in page.images:
+            if not image.get("src"):
+                failures.append(f"{name}: missing image source")
+            if not (image.get("alt") or "").strip():
+                failures.append(f"{name}: missing alt text for {image.get('src')}")
+        for url in page.links + [image.get("src") for image in page.images]:
+            if not url:
+                continue
+            parts = urlsplit(url)
+            if parts.scheme or parts.netloc:
+                continue
+            checked += 1
+            path = unquote(parts.path)
+            target = (root / name).parent / path if path else root / name
+            if path.startswith("/"):
+                target = root / path.lstrip("/")
+            target = target.resolve()
+            if not target.is_relative_to(root):
+                failures.append(f"{name}: link outside site {url}")
+                continue
+            if target.is_dir():
+                target /= "index.html"
+            relative = target.relative_to(root).as_posix()
+            if relative not in files:
+                failures.append(f"{name}: missing target {url}")
+            elif (
+                relative in pages
+                and parts.fragment
+                and unquote(parts.fragment) not in pages[relative].ids
+            ):
+                failures.append(f"{name}: missing fragment {url}")
+
+    return {
+        "status": "FAIL" if failures else "PASS",
+        "html_pages": len(pages),
+        "project_pages": projects,
+        "local_targets_checked": checked,
+        "images_checked": sum(len(page.images) for page in pages.values()),
+        "failures": failures,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path, nargs="?", default=REPO / "_site")
+    parser.add_argument("--build", action="store_true", help="Build _site before checking it")
+    args = parser.parse_args()
+    if args.build:
+        if args.directory.resolve() != REPO / "_site":
+            parser.error("--build only writes to the repository's _site directory")
+        env = os.environ.copy()
+        env["JEKYLL_ENV"] = "production"
+        env.setdefault("PAGES_REPO_NWO", "Simon-Garcia301/Simon-Garcia301.github.io")
+        try:
+            build = subprocess.run(
+                ["ruby", "-S", "bundle", "exec", "jekyll", "build"], cwd=REPO, env=env
+            )
+        except FileNotFoundError:
+            parser.error("Ruby is missing from PATH. See docs/publishing.md for setup.")
+        if build.returncode:
+            return build.returncode
+    result = check(args.directory)
+    print(json.dumps(result, indent=2))
+    return int(bool(result["failures"]))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

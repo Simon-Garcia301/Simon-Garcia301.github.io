@@ -6,8 +6,8 @@ layout: wrapper
     <div class="summary">
         
        
-        {% assign folder_path = page.path | split: '/' | slice: 0, 2 | join: '/' %}
-        {% assign asset_base = '/' | append: folder_path | append: '/' %}
+        {% assign project_slug = page.path | split: '/' | slice: 1, 1 | first %}
+        {% assign asset_base = '/projects/' | append: project_slug | append: '/' %}
         {% assign image_path = asset_base | append: page['main-image'] %}
         {% if page['main-image'] %}
         <figure class="project-overview-figure">
