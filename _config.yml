@@ -63,14 +63,16 @@ contact-email: garc5330@stthomas.edu
 
 
 
-# Active theme (Updatethis to switch themes). Make sure to keep the indentation the samne.
-colors: # this is the basic theme
-  text: "#1a1c20"
-  border: "#ddd"
-  link: "#4a76ee"
-  highlight: "#0c0cf2"
-  background: "#ffffff"
-  light_background: "#f3f5fb"
+# Active theme (update this to switch themes).
+colors: # dark theme
+  text: "#e6edf5"
+  border: "#35445a"
+  link: "#8ab4ff"
+  highlight: "#b8d2ff"
+  background: "#10141b"
+  surface: "#181f29"
+  light_background: "#222c3b"
+  color_scheme: dark
 
 # A few examples. 
 basic theme:
