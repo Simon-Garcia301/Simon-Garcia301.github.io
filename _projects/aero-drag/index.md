@@ -48,7 +48,7 @@ The report recorded greater drag for the open-window configuration at each teste
 </table>
 </div>
 
-Using \(P = F_d v\), the report calculated an additional aerodynamic power demand of approximately **1.57 kW** with open windows at 40 m/s. Maintaining that condition for one hour would require approximately **5.66 MJ** of additional aerodynamic work. These are calculated mechanical quantities, not a measured fuel-consumption or air-conditioning comparison. [[1]](#ref-1), p. 20.
+Using <i>P</i> = <i>F</i><sub>d</sub> <i>v</i>, the report calculated an additional aerodynamic power demand of approximately **1.57 kW** with open windows at 40 m/s. Maintaining that condition for one hour would require approximately **5.66 MJ** of additional aerodynamic work. These are calculated mechanical quantities, not a measured fuel-consumption or air-conditioning comparison. [[1]](#ref-1), p. 20.
 
 {% include image-gallery.html images="graph-drag-force-vs-velocity.png" alts="Plot of simulated drag force against airflow speed for the closed-window configuration, with uncertainty bars." captions="Closed-window drag-force trend from the assessment. The data are numerical simulation outputs. [[1]](#ref-1), graph 1." %}
 

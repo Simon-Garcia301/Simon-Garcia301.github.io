@@ -1,8 +1,8 @@
 {% assign image_paths = include.images | split: ', ' %}
 {% assign alt_texts = include.alts | split: '||' %}
 {% assign captions = include.captions | split: '||' %}
-{% assign folder_path = page.path | split: '/' | slice: 0, 2 | join: '/' %}
-{% assign asset_base = '/' | append: folder_path | append: '/' %}
+{% assign project_slug = page.path | split: '/' | slice: 1, 1 | first %}
+{% assign asset_base = '/projects/' | append: project_slug | append: '/' %}
 <div class="image-gallery">
   {% for image_path in image_paths %}
       {% assign image_name = image_path | strip %}

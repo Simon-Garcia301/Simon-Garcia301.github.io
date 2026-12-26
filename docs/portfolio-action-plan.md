@@ -60,7 +60,7 @@ The review describes an earlier version in several places. These findings apply 
 
 **Milestone:** one cleared research case study shows the question, experimental method, your role, and available evidence.
 
-- [ ] **21. Locate the existing private research draft — 20–30 minutes.** Use `docs/engineering-projects-update.md` to identify the print-optimization draft and its source records. Keep uncleared drafts outside the public repository. **Done:** the working draft and authoritative sources are identified.
+- [ ] **21. Locate the existing private research draft — 20–30 minutes.** Use `docs/archive/2026-10-01/engineering-projects-update.md` to identify the print-optimization draft and its source records. Keep uncleared drafts outside the public repository. **Done:** the working draft and authoritative sources are identified.
 - [ ] **22. Outline the case study privately — 30 minutes.** Use: question → your role → parameters varied → experimental design → measurement approach → supported outcome → limitations. Keep distinct sensor/material studies separate. **Done:** each heading has a short source-grounded note.
 - [ ] **23. Choose one allowed figure or build photo — 20–30 minutes; Simon.** Prefer a clear experimental setup, printed specimen, or approved results figure. State whether you designed, adapted, fabricated, or used the equipment shown. **Done:** the figure demonstrates physical work and has correct credit.
 - [ ] **24. Apply the research-clearance decision — 30–45 minutes; after 12.** Revise the private draft to the approved scope. If results are restricted, publish methods and permitted qualitative outcomes only when those are cleared. **Done:** every proposed public claim and asset falls within the agreed scope; unresolved items stay private.
@@ -115,15 +115,7 @@ The review describes an earlier version in several places. These findings apply 
 
 ## Verification procedure for each release batch
 
-Use the existing workflow documented in `docs/verification.md`:
-
-1. Run `bundle exec jekyll build` in an environment with the project's Ruby/Bundler dependencies installed.
-2. Run `python scripts/check_project_site.py` against the generated `_site` directory. If prerequisites are missing, resolve setup or record the unverified check; do not assume an old passing result covers new changes.
-3. Inspect affected pages at approximately 390 px and 1440 px. Include a narrow-width check when changing grids, tables, or navigation. Check text legibility, image captions, overflow, and keyboard focus.
-4. Click changed internal links, resume downloads, and external repo links; the existing validator does not verify every external URL.
-5. Check browser titles and ensure changed pages contain no placeholders or illustration captions attached to real data.
-6. Inspect generated output for private drafts/raw research. Keep uncleared material outside the public repository; `docs/` is already excluded by `_config.yml`.
-7. Record the batch's actual checks in `docs/verification.md`, then review the diff before release.
+Follow the [publishing guide](publishing.md) for each batch. Check legibility, captions, keyboard focus, browser titles and actual downloads on the affected pages. Record the results in the pull request.
 
 ## First three sessions
 
