@@ -1,7 +1,8 @@
 (() => {
-    const sheet = document.querySelector('.reel-sheet');
     const track = document.querySelector('.reel-track');
-    const { columns, rows, count, squareCount, researchCount } = JSON.parse(sheet.dataset.grid);
+    const researchCount = Number(track.dataset.researchCount);
+    const strips = [...track.children];
+    const count = strips[0].children.length;
 
     function shuffle(items) {
         for (let i = items.length - 1; i > 0; i--) {
@@ -19,20 +20,10 @@
         order.splice(index === 0 ? 0 : position, 0, project);
     });
 
-    // Decode one shared texture before any tiles enter the viewport.
-    sheet.decode().then(() => {
-        const strip = document.createElement('div');
-        strip.className = 'reel-strip';
-        for (const index of order) {
-            const tile = document.createElement('span');
-            tile.className = index < squareCount ? 'square' : 'wide';
-            const x = (index % columns) / (columns - 1);
-            const y = Math.floor(index / columns) / (rows - 1);
-            tile.style.backgroundPosition = `${x * 100}% ${y * 100}%`;
-            strip.append(tile);
-        }
-        track.style.setProperty('--sheet', `url("${sheet.src}")`);
-        track.style.setProperty('--sheet-size', `${columns * 100}% ${rows * 100}%`);
-        track.append(strip, strip.cloneNode(true));
-    });
+    // The page already has a complete carousel. Only the order is randomized.
+    for (const strip of strips) {
+        order.forEach((index, position) => {
+            strip.children[index].style.order = position;
+        });
+    }
 })();
