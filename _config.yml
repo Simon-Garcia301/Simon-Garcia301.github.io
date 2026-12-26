@@ -1,14 +1,13 @@
-title: Simon's Portfolio
+title: Engineering Portfolio
 url: "https://simongarcia.engineer"
 baseurl: ""
 
 name: Simon Garcia Salmeron
-headline: Mechanical Engineering Student at the University of St. Thomas.
+headline: Mechanical engineering student
 description: >-
-  Simon is a sophomore at the University of St. Thomas, studying mechanical engineering with a minor
-  in biomedical engineering. He researches direct ink writing (DIW) of biomedical sensors with the
-  Lee Research Group. Originally from Nicaragua and a UWC Mahindra College graduate, he brings a
-  global perspective to his work.
+  I study at the University of St. Thomas and minor in biomedical engineering.
+  With the Lee Research Group, I explore how to print biomedical sensors using direct ink writing
+  and build Python tools to analyze microscopy images. I’m from Nicaragua and graduated from UWC Mahindra College.
 
 profile_image: /assets/images/profile-image/simon-garcia-salmeron.jpg
 resume-url: /assets/resume/Resume.pdf
