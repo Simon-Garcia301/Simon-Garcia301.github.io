@@ -1,22 +1,6 @@
-<div class="project-reel">
-    <div class="reel-track" aria-hidden="true"></div>
-    <button class="reel-toggle" type="button" aria-label="Pause slideshow" hidden>
-        <i class="fa-solid fa-pause" aria-hidden="true"></i>
-    </button>
-    <template id="reel-images">
-        {% for image in site.static_files %}
-            {% if image.path contains '/assets/carousel/' and image.extname == '.webp' %}
-                <img src="{{ image.path | relative_url | escape }}" alt="" aria-hidden="true" loading="lazy"
-                     class="{% if image.path contains '/wide/' %}wide{% else %}square{% endif %}">
-            {% endif %}
-        {% endfor %}
-        {% assign projects = site.collections | where: 'label', 'projects' | first %}
-        {% for image in projects.files %}
-            {% if image.extname == '.png' or image.extname == '.jpg' or image.extname == '.webp' %}
-                <img src="{{ image.path | replace_first: '_projects/', '/projects/' | relative_url | escape }}"
-                     alt="" aria-hidden="true" loading="lazy" class="wide">
-            {% endif %}
-        {% endfor %}
-    </template>
+<div class="project-reel" aria-hidden="true">
+    <img hidden class="reel-sheet" src="{{ '/assets/images/project-reel.webp' | relative_url }}"
+         alt="" aria-hidden="true" data-grid="{{ site.data.project_reel | jsonify | escape }}">
+    <div class="reel-track"></div>
 </div>
 <script defer src="{{ '/assets/js/project-reel.js' | relative_url }}"></script>
