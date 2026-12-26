@@ -189,8 +189,10 @@ nav .mobile-nav {
 /* SECTION 1: Hero */
 .home-intro {
     display: grid;
+    position: relative;
+    isolation: isolate;
     grid-template-rows: 1fr auto;
-    min-height: calc(100svh - var(--nav-height));
+    min-height: calc(100dvh - var(--nav-height));
     padding-bottom: clamp(1.5rem, 5svh, 3.5rem);
 }
 
@@ -300,6 +302,50 @@ nav .mobile-nav {
     border-radius: 50%;
 }
 
+/* Project images behind the homepage shortcut */
+.project-reel {
+    position: absolute;
+    inset: auto -50px 0;
+    height: min(21dvh, 220px);
+    overflow: hidden;
+    z-index: -1;
+}
+
+.reel-track {
+    display: flex;
+    gap: 8px;
+    height: 100%;
+    opacity: 0.55;
+    mask-image: linear-gradient(to bottom, transparent, black 55%, black 85%, transparent);
+}
+
+.reel-track img {
+    height: 100%;
+    object-fit: cover;
+    flex: none;
+    border-radius: var(--media-radius);
+}
+
+.reel-track .square { aspect-ratio: 1; }
+.reel-track .wide { aspect-ratio: 3 / 2; }
+
+.reel-toggle {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--surface-color);
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.reel-toggle:hover {
+    border-color: var(--link-color);
+}
+
 /* Projects shortcut */
 .projects-jump {
     display: flex;
@@ -310,9 +356,10 @@ nav .mobile-nav {
     width: calc(50% - 50px);
     min-width: min(100%, 14rem);
     padding: 1rem;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--link-color);
     border-radius: var(--media-radius);
     background: var(--surface-color);
+    box-shadow: 0 4px 20px #0005;
     font-size: clamp(1rem, 1.5vw, 1.25rem);
     font-weight: 600;
     text-align: center;
@@ -345,7 +392,8 @@ nav .mobile-nav {
     justify-content: center; 
    }
 
-.project-grid-section h2{
+.project-grid-section h1 {
+    font-size: var(--font-size-h2);
     margin-bottom: 10px;
     padding: 0 10px;
 }
@@ -522,7 +570,8 @@ nav .mobile-nav {
       
 }
 
-.contact-section h2 {
+.contact-section h1 {
+    font-size: var(--font-size-h2);
     text-align: center;
 }
 
@@ -887,6 +936,7 @@ footer p {
         padding: 0 20px;
     }
     footer { margin-inline: -20px; }
+    .project-reel { inset-inline: -20px; }
     
     /* SECTION 1:HERO */
     .hero-section {
@@ -896,9 +946,12 @@ footer p {
     .projects-jump {
         width: calc(50% - 20px);
     }
-    .hero-section .group{
+    .hero-section .group {
         flex-direction: column-reverse;
         text-align: center;
+    }
+    .hero-section .text .links {
+        justify-content: center;
     }
     .hero-section .headshot img{
         width: clamp(220px, 31svh, 300px);
@@ -974,11 +1027,6 @@ footer p {
 
     
       
-    /*SECTION 1: Hero */
-    .hero-section .text .links {
-        justify-content: center;
-    }
-
     .project-grid-section .grid-container {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     }
@@ -1040,6 +1088,16 @@ footer p {
         padding: 0 10px;
     }
     footer { margin-inline: -10px; }
+    .project-reel {
+        inset-inline: -10px;
+        height: min(16dvh, 130px);
+    }
+    .reel-toggle {
+        bottom: 0.75rem;
+        right: 0.5rem;
+        width: 36px;
+        height: 36px;
+    }
     /*SECTION 1:HERO */
     .hero-section {
         padding: 0 10px;
@@ -1089,4 +1147,55 @@ footer p {
         box-shadow: none  
       }
 
+}
+
+/* Keep the introduction and projects link together on shorter screens. */
+@media (max-height: 820px) and (max-width: 1200px) {
+    .project-reel { height: 14dvh; }
+    .home-intro { padding-bottom: 1rem; }
+    .hero-section { margin: 1rem 0; }
+    .hero-section .group { gap: 1rem; }
+    .hero-section .headshot img { width: clamp(120px, 22dvh, 210px); }
+
+    .hero-section .text p,
+    .hero-section .text .links {
+        margin-top: 0.75rem;
+    }
+
+    .hero-section .text p { line-height: 1.5; }
+}
+
+@media (max-height: 700px) and (max-width: 600px), (max-height: 600px) {
+    .home-intro { padding-bottom: 0.75rem; }
+    .hero-section { margin: 0.5rem 0 0.75rem; }
+    .hero-section h1 {
+        font-size: clamp(1.25rem, 3.5dvh, 1.375rem);
+        margin-bottom: 0.5rem;
+    }
+    .hero-section .text p {
+        font-size: 0.875rem;
+        margin-top: 0.5rem;
+        line-height: 1.4;
+    }
+    .projects-jump { padding-block: 0.5rem; }
+}
+
+@media (max-height: 600px) {
+    .project-reel { height: 13dvh; }
+    :root { --nav-height: 56px; }
+    nav { padding: 0; }
+    .hero-section { padding: 0 0.25rem; }
+    .hero-section .group { gap: 0.75rem; }
+    .hero-section .headshot img { width: 18dvh; }
+}
+
+@media (max-height: 520px) and (min-width: 600px) {
+    .hero-section .group {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    .hero-section .text .links { justify-content: flex-start; }
+    .hero-section .headshot { flex: none; }
+    .hero-section .headshot img { width: 32dvh; }
 }
