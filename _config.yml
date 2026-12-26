@@ -17,6 +17,7 @@ external-links:
   linkedin: simon-garcia-salmeron-564627310
   github: Simon-Garcia301
 
+show_homepage_skills: false
 skills:
   - category: 3D Modeling
     tools:
