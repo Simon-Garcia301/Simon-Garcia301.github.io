@@ -20,7 +20,9 @@
   --link-color: {{ site.colors.link }};
   --highlight-color: {{ site.colors.highlight }};
   --background-color: {{ site.colors.background }};
+  --surface-color: {{ site.colors.surface | default: site.colors.background }};
   --light-background-color: {{ site.colors.light_background }};
+  color-scheme: {{ site.colors.color_scheme | default: 'light' }};
 }
 
 * {
@@ -31,7 +33,8 @@
 }
 
 html {
-    scroll-behavior: smooth
+    scroll-behavior: smooth;
+    background-color: var(--background-color);
 }
 
 body {
@@ -40,6 +43,7 @@ body {
     font-size: var(--font-size-body);
     line-height: var(--line-height-body);
     background-color: var(--background-color);
+    color: var(--text-color);
     max-width: 1400px;
     margin: 0 auto;
 }
@@ -47,6 +51,16 @@ body {
 a {
     color: var(--link-color);
     text-decoration: none;
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--highlight-color);
+    outline-offset: 4px;
+}
+
+::selection {
+    background-color: var(--highlight-color);
+    color: var(--background-color);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -110,11 +124,19 @@ nav .right a:last-child
     border-radius: 10px;
 }
 
+nav .right a span,
+nav .mobile-nav a span,
+footer .links a span {
+    color: inherit;
+}
+
+nav .right a:hover,
+nav .mobile-nav a:hover {
+    color: var(--highlight-color);
+}
+
 nav .right a:last-child:hover,
-nav .right a span:last-child:hover,
-nav .mobile-nav a:last-child:hover,
-nav .mobile-nav a span:last-child:hover,{
-    color: var(--text-color);
+nav .mobile-nav a:last-child:hover {
     background-color: var(--light-background-color);
     border-radius: 10px;
 }
@@ -126,6 +148,7 @@ nav .menu-toggle {
     border: none;
     cursor: pointer;
     padding: 10px;
+    color: var(--text-color);
 }
 
 nav .hamburger {
@@ -196,6 +219,10 @@ nav .mobile-nav {
     color: var(--text-color);
 }
 
+.hero-section .text .external-links a:hover i {
+    color: var(--link-color);
+}
+
 .hero-section .text p {
     margin-top: 15px;
     font-size: var(--font-size-body);
@@ -225,6 +252,10 @@ nav .mobile-nav {
 .hero-section .text .links a:hover,
 .hero-section .text .links a:hover span {
     color: var(--text-color);
+}
+
+.hero-section .text .links a:hover {
+    background-color: var(--light-background-color);
 }
 
 .hero-section .headshot {
@@ -319,13 +350,17 @@ nav .mobile-nav {
     height: 100%; /* Take full height of grid cell */
     box-sizing: border-box;
     padding: 15px;
-    background: var(--background-color);
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 
-                0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    background: var(--surface-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     border-radius: 8px;
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
     transition: all 0.3s ease;
     overflow: hidden;
+}
+
+.project-grid-section .project-link:hover .project-card,
+.project-grid-section .project-link:focus-visible .project-card {
+    border-color: var(--link-color);
 }
 
 .project-card img {
@@ -423,9 +458,9 @@ nav .mobile-nav {
     margin-bottom: 15px;
     padding: 15px;
     border-radius: 15px;
-    border: 1px solid rgba(0, 0, 0, 0.05);    
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 
-                  0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
    }
 
 .skills-section .skill-categories .category-label {
@@ -534,7 +569,7 @@ footer::before {
     left: 0;
     width: 100%;
     height: 1px; 
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+    background: var(--border-color);
 }
 
 footer .footer-content {
@@ -589,9 +624,9 @@ footer p {
 
 .post-view {
     margin: var(--section-spacing) auto;
-    border: 1px solid rgba(0, 0, 0, 0.05);    
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 
-                  0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     border-radius: 10px
      
   }
@@ -693,7 +728,7 @@ footer p {
 }
   
 .post-view .content  a {
-    color: #2454a6;
+    color: var(--link-color);
     text-decoration: underline;
     transition: color 0.3s ease;
     margin-bottom: 1em;
@@ -704,7 +739,7 @@ footer p {
   }
 
 .post-view .content  a:hover {
-    color: #183b79;
+    color: var(--highlight-color);
   }
   
 .post-view .content ul, ol {
@@ -713,7 +748,7 @@ footer p {
   }
   
 .post-view .content blockquote {
-    border-left: 4px solid #3498db;
+    border-left: 4px solid var(--link-color);
     margin: 1em 0;
     padding: 10px 20px;
     background-color: var(--light-background-color);
@@ -724,7 +759,7 @@ footer p {
 .post-view .content   hr {
     border: 0;
     height: 1px;
-    background: #ddd;     
+    background: var(--border-color);
     margin: 20px 0;
   }
   
@@ -732,7 +767,7 @@ footer p {
     width: 100%;
     border-collapse: collapse;
     margin: var(--content-spacing) 0;
-    background-color: var(--light-background-color);
+    background-color: var(--surface-color);
 }
 
 .post-view .content code,
@@ -740,19 +775,26 @@ footer p {
     font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
 }
 
+.post-view .content code.highlighter-rouge {
+    background-color: var(--light-background-color);
+    color: var(--text-color);
+    border-radius: 4px;
+    padding: 0.1em 0.3em;
+}
+
 .post-view .content th {
     padding: 8px;
     text-align: left;
-    border-bottom: 1px solid #e9ecef;
-    background-color: #f8f9fa;
-    color: #495057;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--light-background-color);
+    color: var(--text-color);
     font-size: var(--font-size-body);
 }
 
 .post-view .content td {
     padding: 8px;
     text-align: left;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--border-color);
     color: var(--text-color);
     font-size: var(--font-size-body);
 }
@@ -798,12 +840,12 @@ footer p {
     font-size: var(--font-size-small);
 }
 .project-overview-figure a {
-    color: #2454a6;
+    color: var(--link-color);
     text-decoration: underline;
 }
 .post-view .summary .skill,
 .project-card .project-skills .skill {
-    color: #2454a6;
+    color: var(--link-color);
     white-space: normal;
 }
 .post-view .image-gallery figcaption p { margin-bottom: 0; }
