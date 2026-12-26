@@ -305,7 +305,10 @@ nav .mobile-nav {
 /* Project images behind the homepage shortcut */
 .project-reel {
     position: absolute;
-    inset: auto -50px 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
     height: min(21dvh, 220px);
     overflow: hidden;
     z-index: -1;
@@ -358,8 +361,10 @@ nav .mobile-nav {
     padding: 1rem;
     border: 1px solid var(--link-color);
     border-radius: var(--media-radius);
-    background: var(--surface-color);
-    box-shadow: 0 4px 20px #0005;
+    background: color-mix(in srgb, var(--surface-color) 52%, transparent);
+    backdrop-filter: blur(8px) saturate(125%);
+    box-shadow: 0 4px 20px #0003;
+    color: var(--text-color);
     font-size: clamp(1rem, 1.5vw, 1.25rem);
     font-weight: 600;
     text-align: center;
@@ -369,7 +374,7 @@ nav .mobile-nav {
 .projects-jump:focus-visible {
     color: var(--highlight-color);
     border-color: var(--link-color);
-    background: var(--light-background-color);
+    background: color-mix(in srgb, var(--light-background-color) 65%, transparent);
 }
 
 .container {
@@ -936,7 +941,6 @@ footer p {
         padding: 0 20px;
     }
     footer { margin-inline: -20px; }
-    .project-reel { inset-inline: -20px; }
     
     /* SECTION 1:HERO */
     .hero-section {
@@ -1089,7 +1093,6 @@ footer p {
     }
     footer { margin-inline: -10px; }
     .project-reel {
-        inset-inline: -10px;
         height: min(16dvh, 130px);
     }
     .reel-toggle {

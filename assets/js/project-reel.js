@@ -27,14 +27,27 @@
     let paused = motion.matches;
     let animation;
 
+    // Decode the visible strip and three more tiles beyond the right edge.
+    function prepareTiles() {
+        const tiles = [...track.children];
+        const next = tiles.findIndex(tile => tile.offsetLeft >= reel.clientWidth);
+        const end = next < 0 ? tiles.length : next + 3;
+        const upcoming = tiles.slice(0, end);
+        for (const tile of upcoming) tile.loading = 'eager';
+        return Promise.allSettled(upcoming.map(tile => tile.decode()));
+    }
+
     function slide() {
         const first = track.firstElementChild;
         const distance = first.nextElementSibling.offsetLeft - first.offsetLeft;
+        const ready = prepareTiles();
         animation = track.animate(
             [{ transform: 'translateX(0)' }, { transform: `translateX(-${distance}px)` }],
-            { duration: distance * 35, easing: 'linear' }
+            { duration: distance * 35, easing: 'linear', fill: 'forwards' }
         );
-        animation.onfinish = () => {
+        animation.onfinish = async () => {
+            await ready;
+            animation.cancel();
             track.append(first);
             slide();
         };
@@ -44,13 +57,19 @@
     function updatePlayback() {
         toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
         toggle.firstElementChild.className = paused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+        if (!animation) return;
         if (paused || document.hidden) animation.pause();
         else animation.play();
     }
 
-    toggle.hidden = false;
-    slide();
-    updatePlayback();
+    async function start() {
+        await prepareTiles();
+        toggle.hidden = false;
+        slide();
+        updatePlayback();
+    }
+
+    start();
     toggle.addEventListener('click', () => {
         paused = !paused;
         updatePlayback();
@@ -60,4 +79,6 @@
         paused = motion.matches;
         updatePlayback();
     });
+    const observer = new ResizeObserver(prepareTiles);
+    observer.observe(reel);
 })();
