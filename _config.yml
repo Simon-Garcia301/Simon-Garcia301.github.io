@@ -62,9 +62,10 @@ kramdown:
 plugins:
   - jekyll-feed
 
-# The DIW project cites individual files in src/ and scripts/.
+# Keep source asset folders and non-site material out of the generated site.
 exclude:
   - "assets/Images For Website"
+  - "assets/images for DIW suite"
   - assets/carousel
   - scripts/build_project_reel.cjs
   - vendor
