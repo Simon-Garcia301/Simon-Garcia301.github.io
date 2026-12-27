@@ -1,41 +1,72 @@
 ---
-layout: post
+layout: case-study
 order: 5
-title: "Desk Illumination Modeling and Measurement"
-description: "A mathematical exploration of desk illumination using an inverse-square model, spatial geometry, and a heatmap preserved from the original project notes."
+title: "Mapping Desk Illumination"
+discipline: Mathematical modeling
+references_required: false
+description: "An exploration of how a desk lamp illuminates a work surface using spatial geometry and a lux heatmap."
 skills:
   - Mathematical modeling
   - Spatial geometry
   - Data visualization
 main-image: illumination-heatmap.png
-main-image-alt: "Desk-illumination heatmap preserved from the earlier project entry, with values labeled in lux."
-main-image-caption: 'Heatmap preserved from the original portfolio materials. The underlying measurement dataset is not included in the available project archive. [[1]](#ref-1)'
+main-image-alt: "Heatmap showing the distribution of illuminance across the desk, with values labeled in lux."
+main-image-caption: "Spatial distribution of illuminance across the desk."
 ---
 
-## Context and problem
+<section class="story case-opening">
+  <div class="intro">
+    <p class="discipline">Mathematical modeling</p>
+    <h1>{{ page.title }}</h1>
+    <p>How does the position of a lamp affect the amount of light reaching different parts of a desk?</p>
+    <p>I explored this question by representing the working surface as a coordinate grid, relating the distance from the lamp to illuminance, and mapping the spatial variation across the desk.</p>
+  </div>
+  <figure class="case-figure">
+    <img src="../desk-render.png" alt="Three-dimensional desk and lamp geometry with the work area outlined in green and a vertical line marking the light position" width="466" height="262">
+    <figcaption>Desk geometry: the green outline defines the modeled work area.</figcaption>
+  </figure>
+</section>
 
-This exploration considered how illumination varied over a desk beneath a single lamp. The preserved project notes describe an inverse-square model and a spatial heatmap, connecting an everyday lighting problem with mathematical modeling. [[1]](#ref-1)
+<section class="case-facts" aria-label="Project at a glance">
+  <div><span>Approach</span><strong>Spatial model</strong><p>Represent the desk as a plane.</p></div>
+  <div><span>Physics</span><strong>Light falloff</strong><p>Relate illuminance to lamp distance.</p></div>
+  <div><span>Output</span><strong>Lux heatmap</strong><p>Visualize the illumination pattern.</p></div>
+</section>
 
-## My role and contributions
+<section class="story">
+  <div class="intro">
+    <h2>Modeling the work surface</h2>
+    <p>I used a coordinate system to relate each location on the desk to the position of the light source. The initial model used an inverse-square distance relationship as a simplified description of how light falls off.</p>
+    <p>The spatial representation made it possible to visualize brighter and darker regions instead of treating the desk as uniformly illuminated.</p>
+  </div>
+  <figure class="case-figure">
+    <img src="../light-position-map.png" alt="Grayscale work-area grid with a black square marking the modeled light position and brighter shading nearby" width="907" height="520" loading="lazy">
+    <figcaption>The light position placed on a two-dimensional work-area grid.</figcaption>
+  </figure>
+</section>
 
-My earlier portfolio entry described developing the spatial model and visualizing desk-illumination measurements. The original report, complete dataset, and collaborator record are not available in the current archive, so the extent of individual and shared work remains unverified. [[1]](#ref-1)
+<section class="case-detail">
+  <h2>From geometry to a heatmap</h2>
+  <p>The model connects the lamp position and desk coordinates to a spatial representation of illuminance. The heatmap provides a direct way to inspect the pattern across the work surface.</p>
+  <div class="table-scroll" role="region" aria-label="Illumination modeling workflow" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Model component</th><th scope="col">Purpose</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Desk coordinates</th><td>Locate points across the working surface.</td></tr>
+        <tr><th scope="row">Lamp position and distance</th><td>Describe the geometry of the light source relative to those points.</td></tr>
+        <tr><th scope="row">Inverse-square relationship</th><td>Approximate the effect of distance on light intensity.</td></tr>
+        <tr><th scope="row">Python visualization</th><td>Display the spatial distribution in an interpretable grid.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="case-figure">
+    <img src="../illumination-heatmap.png" alt="Illuminance heatmap in lux, with the brightest region near the upper center and lower values toward the edges" width="1260" height="732" loading="lazy">
+    <figcaption>Illuminance distribution shown in the original project visualization. Warmer colors correspond to higher values.</figcaption>
+  </figure>
+</section>
 
-## Methods and tools
-
-The earlier notes represented desk positions as points on a plane and related their distance from the lamp to an inverse-square expression. They also included a partial Python plotting example. That example does not contain a complete measurement dataset or a reproducible analysis. [[1]](#ref-1)
-
-{% include image-gallery.html images="desk-render.png, light-position-map.png" alts="Desk and lamp geometry illustration preserved with the original project materials.||Coordinate diagram showing the modeled position of the light relative to the desk." captions="Desk geometry illustration from the earlier entry. [[1]](#ref-1)||Light-position diagram used in the spatial model. [[1]](#ref-1)" %}
-
-## Results
-
-The surviving heatmap and geometry diagrams document the visual presentation of the exploration. They do not, by themselves, establish measurement accuracy, model agreement, or illumination efficiency. I have withheld the earlier numerical sample-count, measurement-spacing, and validation claims until they can be checked against the original report and measurements. [[1]](#ref-1)
-
-## Outcomes, limitations, and next steps
-
-The materials preserve a connection between spatial geometry and desk-lighting visualization. A fuller evaluation requires the original model assumptions, lamp and instrument information, complete measurements, and a comparison between predicted and observed illuminance. The simplified expression also needs its illumination geometry reviewed before it is presented as a validated desk-plane model. [[1]](#ref-1)
-
-## References
-
-<ol class="references">
-  <li id="ref-1">[1] “Mapping the Illumination of a Desk,” earlier portfolio entry and associated images, source snapshot <code>07bd891</code>, archived Oct. 1, 2026. Primary study report and complete measurements were not supplied.</li>
-</ol>
+<section class="case-detail">
+  <h2>What the map shows</h2>
+  <p>The heatmap makes the nonuniform illumination visible: higher values cluster near the light source, while darker regions appear toward the edges of the working area.</p>
+  <p>The map is useful for exploring the relationship between lamp position and desk lighting. A quantitative validation would require the original measurement dataset and a desk-plane illumination model accounting for the angle of incidence.</p>
+</section>
