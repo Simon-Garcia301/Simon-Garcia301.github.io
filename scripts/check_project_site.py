@@ -21,6 +21,7 @@ class Page(HTMLParser):
         self.links = []
         self.images = []
         self.h1 = 0
+        self.references_optional = False
         self.in_link = False
         self.nested_controls = False
         self.feed(html)
@@ -40,6 +41,8 @@ class Page(HTMLParser):
             self.images.append(attributes)
         if tag == "h1":
             self.h1 += 1
+        if tag == "main" and attributes.get("data-references-optional") == "true":
+            self.references_optional = True
         if self.in_link and tag in ("button", "input", "select", "textarea"):
             self.nested_controls = True
 
@@ -104,7 +107,7 @@ def check(root):
         if page.h1 != 1:
             failures.append(f"{name}: expected one h1")
         refs = {value for value in page.ids if value.startswith("ref-")}
-        if not refs:
+        if not refs and not page.references_optional:
             failures.append(f"{name}: no numbered references")
         for ref in sorted(refs):
             if f"#{ref}" not in page.links:
