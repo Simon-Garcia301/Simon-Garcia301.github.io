@@ -1,65 +1,144 @@
 ---
-layout: post
+layout: case-study
 order: 2
-title: "DIW Laboratory Software: Toolpaths and Microscopy Analysis"
-description: "A Python desktop tool suite for visualizing direct ink writing toolpaths and analyzing microscopy images for the Lee Research Group."
+title: "DIW Lab Suite"
+discipline: Research software
+status: Implemented tools
+references_required: false
+takeaway: Bring toolpath visualization, line-width measurement, cross-section segmentation, and surface analysis into one laboratory workspace.
+description: "Research software for inspecting direct ink writing toolpaths and analyzing printed features using microscopy."
 skills:
   - Direct ink writing
   - G-code / AeroScript parsing
   - Python / NumPy / OpenCV
-  - Tkinter / ttkbootstrap
+  - Image segmentation
   - Matplotlib
-  - Image-analysis quality control
-main-image: diw-suite-showcase.png
-main-image-alt: "Illustration of the suite's toolpath, line-width, and image-intensity analysis modules."
-main-image-caption: 'Illustrative module overview generated for the portfolio; the plotted shapes are not experimental measurements. [[5]](#ref-5)'
+  - Research software development
+main-image: cross-section-contour.png
+main-image-alt: "DIW Lab Suite view comparing the original microscopy image with a segmented cross-section contour."
+main-image-caption: "Cross-section analysis output from our DIW microscopy workflow."
 ---
 
-## Context and problem
+<section class="story case-opening">
+  <div class="intro">
+    <p class="discipline">Lee Research Group · Research software</p>
+    <h1>{{ page.title }}</h1>
+    <p>In direct ink writing, the programmed nozzle path is only part of the story. We also need to measure the geometry and consistency of the material that was actually printed.</p>
+    <p>I developed a Python desktop suite to connect these tasks in one laboratory workspace and co-developed the calibrated line-width measurement workflow with a research partner.</p>
+  </div>
+  <div class="diw-evidence diw-hero-pair">
+    <figure class="case-figure">
+      <img src="../cross-section-source-view.png" alt="Original microscopy view of a printed DIW cross-section" width="345" height="382">
+      <figcaption>Source micrograph</figcaption>
+    </figure>
+    <figure class="case-figure">
+      <img src="../cross-section-accepted-view.png" alt="Accepted contour of the same cross-section" width="347" height="382">
+      <figcaption>Accepted contour</figcaption>
+    </figure>
+  </div>
+</section>
 
-Direct ink writing research uses both programmed nozzle paths and post-print microscopy. The suite brought toolpath visualization, line-width analysis, and image-intensity analysis into a shared desktop interface for the Lee Research Group at the University of St. Thomas. [[1]](#ref-1)–[[4]](#ref-4)
+<section class="case-facts" aria-label="Project at a glance">
+  <div><span>Contribution</span><strong>Python software</strong><p>Research and image-analysis workflows</p></div>
+  <div><span>Featured scope</span><strong>4 workflows</strong><p>Toolpaths, width, cross-sections, surface analysis</p></div>
+  <div><span>Outputs</span><strong>Reviewable results</strong><p>Plots, contours and quantitative profiles</p></div>
+</section>
 
-## My role and contributions
+<section class="story diw-module">
+  <div class="intro">
+    <h2>Inspect the print path before fabrication</h2>
+    <p>The G-code converter and visualizer parses Aerotech nozzle paths and displays movement in two or three dimensions. The operator can inspect individual layers, compare the programmed geometry, and review the motion summary before printing.</p>
+    <p>The workspace also includes an AeroPath G-code generation interface for STL files, images and demonstration geometries. The views below show the converter and visualizer in use.</p>
+  </div>
+  <div class="diw-evidence">
+    <figure class="case-figure">
+      <img src="../toolpath-2d.png" alt="Application visualization panel showing a double-wall star toolpath in a 2D top view at layer 2" width="995" height="814" loading="lazy">
+      <figcaption>2D view of the star toolpath at layer 2 (Z = 0.2 mm).</figcaption>
+    </figure>
+    <figure class="case-figure">
+      <img src="../toolpath-3d.png" alt="Application visualization panel showing stacked star-shaped toolpaths in a three-dimensional plot" width="995" height="814" loading="lazy">
+      <figcaption>3D view of the same program showing the complete layer stack.</figcaption>
+    </figure>
+  </div>
+</section>
 
-I developed the Python tool suite and co-developed calibrated line-width analysis with a research partner. That work used automated edge detection and CSV measurement exports to support experimental analysis. The available résumé identifies the shared contribution but does not name the partner or assign every module individually. [[6]](#ref-6)
+<section class="story diw-module">
+  <div class="intro">
+    <h2>Measure the printed line width</h2>
+    <p>I co-developed the image-analysis workflow to measure line width from calibrated microscopy images. Thresholding and edge tracking identify both boundaries along the print, and overlapping images can be stitched into a continuous measurement profile.</p>
+    <p>The tool reports width variation, mean, standard deviation, classical and robust coefficients of variation (CV), and exports measurements for further analysis.</p>
+  </div>
+  <div class="diw-evidence diw-evidence-wide-right">
+    <figure class="case-figure">
+      <img src="../line-width-edge-overlay.png" alt="Microscopy analysis image of a printed line with both detected boundaries marked in red" loading="lazy" decoding="async">
+      <figcaption>Detected line boundaries traced in red on the microscopy image.</figcaption>
+    </figure>
+    <figure class="case-figure">
+      <img src="../line-width-profile.png" alt="Measured line width in millimeters plotted against position along the line, with mean and variation markers" loading="lazy" decoding="async">
+      <figcaption>Measured width profile across five images.</figcaption>
+    </figure>
+  </div>
+</section>
 
-{% include image-gallery.html images="launcher-menu.png" alts="Portfolio illustration of a launcher with buttons for the suite's three analysis modules." captions="Illustrative launcher layout, not a captured application screenshot. [[5]](#ref-5)" %}
+<section class="story diw-module">
+  <div class="intro">
+    <h2>Analyze the printed cross-section</h2>
+    <p>Cross-section analysis helps characterize the geometry of deposited material beyond its top-view width. The workflow uses annotated microscopy images to distinguish the printed feature from its surroundings, extract a contour, and review the resulting boundary.</p>
+    <p>This makes the selected cross-sectional geometry visible and reviewable rather than treating the measurement as a black box.</p>
+  </div>
+  <div class="diw-evidence">
+    <figure class="case-figure">
+      <img src="../cross-section-annotated.png" alt="Cross-section micrograph with foreground and background annotation strokes" width="728" height="469" loading="lazy" decoding="async">
+      <figcaption>Mark the printed material and surrounding background.</figcaption>
+    </figure>
+    <figure class="case-figure">
+      <img src="../cross-section-extracted.png" alt="Extracted boundary of the annotated cross-section" width="726" height="463" loading="lazy" decoding="async">
+      <figcaption>Extract the cross-sectional contour.</figcaption>
+    </figure>
+  </div>
+  <div class="diw-evidence diw-review-grid" aria-label="Boundary review on a second specimen">
+    <figure class="case-figure">
+      <img src="../cross-section-review-annotated.png" alt="Second specimen with segmentation annotations" width="221" height="336" loading="lazy" decoding="async">
+      <figcaption>Annotated specimen</figcaption>
+    </figure>
+    <figure class="case-figure">
+      <img src="../cross-section-review-contour.png" alt="Reviewed segmentation contour for the second specimen" width="202" height="337" loading="lazy" decoding="async">
+      <figcaption>Accepted contour</figcaption>
+    </figure>
+    <figure class="case-figure">
+      <img src="../cross-section-review-plot.png" alt="Reviewed cross-section boundary plotted in micrometers" width="194" height="337" loading="lazy" decoding="async">
+      <figcaption>Boundary in micrometers</figcaption>
+    </figure>
+  </div>
+</section>
 
-## Methods and tools
-
-### Toolpath visualization
-
-The parser implements linear and arc motion handling, position/unit tracking, variables, and layer grouping. Matplotlib renders the parsed paths, and the interface provides 2D and 3D views. These implemented features do not establish compatibility with every G-code or AeroScript program. [[1]](#ref-1), [[4]](#ref-4)
-
-### Line-width microscopy analysis
-
-The image-analysis engine supports automatic Otsu or user-selected thresholding, row-wise edge tracking, overlap reconciliation, and measurement exports. It reports a classical coefficient of variation from the mean and standard deviation, plus a median/MAD-based robust statistic. Edge overlays and row logs allow the detected boundaries to be inspected alongside the measurements. [[2]](#ref-2)
-
-### Image-intensity variation
-
-The module labeled “Surface Roughness Analysis” computes the mean, standard deviation, and coefficient of variation of grayscale intensity within a selected region, with exclusion masks and an optional illumination correction. Its output describes image-intensity variation; it does not measure surface height or establish a calibrated Ra or Rq roughness value. [[3]](#ref-3)
-
-### Interface and organization
-
-The implementation uses Python, Tkinter/ttkbootstrap, NumPy, OpenCV, and Matplotlib. Computational and interface code reside in separate modules, with shared interface components. A PyInstaller specification is included in the source tree. [[1]](#ref-1)–[[4]](#ref-4)
-
-## Results and outputs
-
-The source implements toolpath plots, line-width profiles, image overlays, intensity histograms, and CSV summaries. These outputs support inspection and traceability of the analysis settings. No measured speedup, accuracy benchmark, physical-roughness calibration, or deployment certification is claimed here. [[1]](#ref-1)–[[4]](#ref-4)
-
-## Outcomes, limitations, and next steps
-
-The suite organized related laboratory analysis tasks around a shared launcher and export workflow. Line-width results depend on image calibration, boundary detection, and frame alignment; intensity results also depend on illumination and masking. The included source does not establish that the packaged executable matches every source module. [[1]](#ref-1)–[[4]](#ref-4)
-
-The next verification steps are to compare automated widths with reference measurements, review the illumination-correction mask behavior, and confirm the packaged application's imports and required assets. Unpublished experimental results and microscopy examples remain outside this portfolio entry.
-
-## References
-
-<ol class="references">
-  <li id="ref-1">[1] Lee Research Group, <a href="{{ '/src/diw-lab-suite/gcode-converter/engines/gcode_engine.py' | relative_url }}">“gcode_engine.py,”</a> DIW Lab Suite source, parser and rendering functions.</li>
-  <li id="ref-2">[2] Lee Research Group, <a href="{{ '/src/diw-lab-suite/gcode-converter/engines/line_width_engine.py' | relative_url }}">“line_width_engine.py,”</a> DIW Lab Suite source, edge tracking, stitching, statistics, and export functions.</li>
-  <li id="ref-3">[3] Lee Research Group, <a href="{{ '/src/diw-lab-suite/gcode-converter/engines/surface_roughness_engine.py' | relative_url }}">“surface_roughness_engine.py,”</a> DIW Lab Suite source, intensity-analysis and masking functions.</li>
-  <li id="ref-4">[4] Lee Research Group, DIW Lab Suite source: <a href="{{ '/src/diw-lab-suite/gcode-converter/main.py' | relative_url }}">launcher</a>, <a href="{{ '/src/diw-lab-suite/gcode-converter/gui/gcode_converter_gui.py' | relative_url }}">toolpath interface</a>, <a href="{{ '/src/diw-lab-suite/gcode-converter/gui/image_analysis_gui.py' | relative_url }}">line-width interface</a>, <a href="{{ '/src/diw-lab-suite/gcode-converter/gui/surface_roughness_gui.py' | relative_url }}">intensity interface</a>, <a href="{{ '/src/diw-lab-suite/gcode-converter/shared/ui_common.py' | relative_url }}">shared interface components</a>, and <a href="{{ '/src/diw-lab-suite/gcode-converter/lee_tool_suite.spec' | relative_url }}">PyInstaller specification</a>.</li>
-  <li id="ref-5">[5] “generate_diw_images.py,” portfolio illustration-generation script. <a href="{{ '/scripts/generate_diw_images.py' | relative_url }}">Source</a>.</li>
-  <li id="ref-6">[6] S. Garcia Salmeron, “Simon Garcia Salmeron Resume,” ver. 6, p. 1, “Lee Research Group Tool Suite.” Source résumé retained in the project review archive.</li>
-</ol>
+<section class="story diw-module">
+  <div class="diw-evidence diw-surface-intro">
+    <div class="intro">
+      <h2>Characterize the printed surface</h2>
+      <p>Optical microscopy reveals differences in the appearance of the printed surface, but pixel brightness alone does not quantify height. The surface-analysis workflow examines scalar height data separately to study the cross-line profile, center and shoulder regions, along-line variation and interior texture.</p>
+    </div>
+    <figure class="case-figure">
+      <img src="../surface-microscopy.jpg" alt="Optical microscopy view of a dark printed track with irregular bright regions along the center" loading="lazy" decoding="async">
+      <figcaption>Optical view of surface variations.</figcaption>
+    </figure>
+  </div>
+  <div class="diw-evidence diw-topography-grid">
+    <figure class="case-figure">
+      <img src="../surface-height-map.png" alt="Provisional leveled scalar-height map of the printed track" width="889" height="569" loading="lazy" decoding="async">
+      <figcaption>Leveled height map</figcaption>
+    </figure>
+    <figure class="case-figure">
+      <img src="../surface-cross-line-profile.png" alt="Example cross-line height profile with center and shoulder regions" width="864" height="569" loading="lazy" decoding="async">
+      <figcaption>Cross-line height profile</figcaption>
+    </figure>
+    <figure class="case-figure">
+      <img src="../surface-along-line-variation.png" alt="Area proxy plotted along the printed track" width="889" height="568" loading="lazy" decoding="async">
+      <figcaption>Along-line area proxy</figcaption>
+    </figure>
+    <figure class="case-figure">
+      <img src="../surface-texture-residual.png" alt="Filtered interior texture residual map of the printed track" width="864" height="568" loading="lazy" decoding="async">
+      <figcaption>Filtered texture residual</figcaption>
+    </figure>
+  </div>
+</section>
